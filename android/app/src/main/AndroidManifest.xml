@@ -42,6 +42,10 @@
          trajectory, the AR overlay's camera background, and the camera
          keyframes colorization needs. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Optional depth hardware. This does not make camera.depth required:
+         phones without a dedicated ToF/LiDAR sensor can still use ARCore
+         camera tracking and Ollidar's external LiDAR paths. -->
+    <uses-feature android:name="android.hardware.camera.depth" android:required="false" />
     <!-- "optional", not "required": the app is still fully usable on a
          non-ARCore device for Mid-360 live SLAM, replay and review — only the
          AR overlay, the mount wizard and the D6's pushbroom trajectory need

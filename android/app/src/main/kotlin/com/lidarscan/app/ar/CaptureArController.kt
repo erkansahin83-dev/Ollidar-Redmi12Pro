@@ -611,6 +611,12 @@ class CaptureArController(
                 // which is why the intrinsics are re-read PER KEYFRAME rather
                 // than cached once — see KeyframeRecorder.)
                 focusMode = Config.FocusMode.AUTO
+                // OPT-IN depth metadata for devices with an ARCore Depth API,
+                // including phones with a hardware ToF/LiDAR sensor. AUTOMATIC
+                // falls back to ARCore's depth-estimation path when no dedicated
+                // depth sensor is available, and leaves the normal pose stream
+                // unchanged on unsupported devices.
+                depthMode = Config.DepthMode.AUTOMATIC
                 // Planes are not used for the mount calibration (S6 finding 1:
                 // ARCore plane detection is 3-6x over the whole colorization
                 // budget on its own, which is why the target is a
